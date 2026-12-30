@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d31">
+  <meta name="description" content="Dashboard hasil eksperimen dan analisis algoritma sorting dan searching Kelompok 8.">
+  <title>AlgoLab — Kelompok 8</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#beranda" aria-label="AlgoLab, ke beranda">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none">
+          <path d="M5 24V16M13 24V8M21 24V12M29 24V4" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+          <path d="M3 28H31" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span>Algo<span class="brand-light">Lab</span><small>KELOMPOK 8 · KELAS F</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Navigasi utama">
+      <a href="#metodologi">Metodologi</a>
+      <a href="#sorting">Sorting</a>
+      <a href="#searching">Searching</a>
+      <a href="#kompleksitas">Kompleksitas</a>
+    </nav>
+    <a class="header-link" href="https://github.com/langgg111/tugas-alpro-kel-8" target="_blank" rel="noreferrer">
+      Lihat proyek <span aria-hidden="true">↗</span>
+    </a>
+  </header>
+
+  <main>
+    <section class="hero" id="beranda">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-content">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> TUGAS BESAR ALGORITMA &amp; PEMROGRAMAN</p>
+        <h1>Kecepatan algoritma,<br><span>dibuktikan dengan data.</span></h1>
+        <p class="hero-description">
+          Eksperimen sorting dan searching pada dataset tahun terbit buku.
+          Lihat bagaimana pilihan algoritma mengubah kinerja saat data bertambah.
+        </p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#sorting">Jelajahi hasil <span aria-hidden="true">↓</span></a>
+          <a class="button button-ghost" href="results/hasil_sorting_kelompok8.csv" download>Unduh data CSV</a>
+        </div>
+        <div class="hero-meta">
+          <span>STUDI KASUS <strong>PERPUSTAKAAN</strong></span>
+          <span class="meta-divider" aria-hidden="true"></span>
+          <span>INFORMATIKA <strong>UMM · 2026</strong></span>
+        </div>
+      </div>
+      <div class="hero-visual" aria-label="Ilustrasi perbandingan performa algoritma">
+        <div class="visual-topline"><span>EKSPERIMEN #08</span><span class="live-dot">DATA SIAP</span></div>
+        <div class="visual-chart" aria-hidden="true">
+          <div class="visual-axis"><span>50 jt</span><span>25 jt</span><span>0</span></div>
+          <div class="visual-bars">
+            <div class="visual-bar-group"><i class="bar-bubble" style="--bar-height: 2%"></i><i class="bar-quick" style="--bar-height: 2%"></i><span>100</span></div>
+            <div class="visual-bar-group"><i class="bar-bubble" style="--bar-height: 2%"></i><i class="bar-quick" style="--bar-height: 2%"></i><span>1K</span></div>
+            <div class="visual-bar-group"><i class="bar-bubble" style="--bar-height: 18%"></i><i class="bar-quick" style="--bar-height: 2%"></i><span>5K</span></div>
+            <div class="visual-bar-group"><i class="bar-bubble" style="--bar-height: 64%"></i><i class="bar-quick" style="--bar-height: 2%"></i><span>10K</span></div>
+          </div>
+        </div>
+        <div class="visual-legend"><span><i class="legend-bubble"></i>Bubble Sort</span><span><i class="legend-quick"></i>Quick Sort</span></div>
+        <div class="visual-callout"><span class="callout-icon" aria-hidden="true">↗</span><span><strong id="hero-speedup">—</strong><small>Quick Sort lebih cepat pada data acak N = 10.000</small></span></div>
+        <p class="visual-caption">WAKTU EKSEKUSI · RANDOM · NANODETIK</p>
+      </div>
+      <div class="hero-footnote"><span>01 / 04</span><span>GULIR UNTUK MELIHAT HASIL</span><span aria-hidden="true">⌄</span></div>
+    </section>
+
+    <section class="metrics-row" aria-label="Ringkasan eksperimen">
+      <article class="metric-card">
+        <span class="metric-label">DATA YANG DIUJI</span>
+        <strong id="metric-dataset">10.000</strong>
+        <span class="metric-note">tahun terbit buku</span>
+      </article>
+      <article class="metric-card">
+        <span class="metric-label">ALGORITMA</span>
+        <strong>04</strong>
+        <span class="metric-note">sorting &amp; searching</span>
+      </article>
+      <article class="metric-card">
+        <span class="metric-label">UKURAN DATA</span>
+        <strong>04</strong>
+        <span class="metric-note">100 sampai 10.000 elemen</span>
+      </article>
+      <article class="metric-card metric-card-accent">
+        <span class="metric-label">PENGULANGAN</span>
+        <strong>5×</strong>
+        <span class="metric-note">rata-rata waktu eksekusi</span>
+      </article>
+    </section>
+
+    <section class="section section-method" id="metodologi">
+      <div class="section-heading">
+        <p class="section-kicker">01 — LATAR &amp; METODE</p>
+        <h2>Eksperimen yang<br>punya konteks.</h2>
+      </div>
+      <div class="method-content">
+        <p class="section-lead">Bukan sekadar adu cepat. Data disusun dari konteks sederhana: tahun terbit buku yang dikelola sebuah perpustakaan.</p>
+        <div class="method-grid">
+          <article class="method-item">
+            <span class="method-number">A</span>
+            <div><h3>Dataset terkontrol</h3><p>10.000 tahun terbit acak antara 1990–2026. Seed <code>Random(42)</code> menjaga data tetap konsisten.</p></div>
+          </article>
+          <article class="method-item">
+            <span class="method-number">B</span>
+            <div><h3>Empat skala pengujian</h3><p>Ukuran 100, 1.000, 5.000, dan 10.000 elemen untuk melihat dampak pertumbuhan data.</p></div>
+          </article>
+          <article class="method-item">
+            <span class="method-number">C</span>
+            <div><h3>Pengukuran berulang</h3><p>Rata-rata 5 kali pengukuran menggunakan <code>System.nanoTime()</code> setelah pemanasan JIT.</p></div>
+          </article>
+          <article class="method-item">
+            <span class="method-number">D</span>
+            <div><h3>Bandingkan operasi</h3><p>Waktu eksekusi dan jumlah perbandingan dicatat pada setiap algoritma dan skenario.</p></div>
+          </article>
+        </div>
+      </div>
+      <div class="team-strip">
+        <span class="team-label">TIM PENELITI</span>
+        <span>Allung Engger Stefan <small>202510370110252</small></span>
+        <span>Galang Kangin <small>202510370110232</small></span>
+        <span>Thifaal Ithishom Abidullah <small>202510370110224</small></span>
+      </div>
+    </section>
+
+    <section class="section section-analysis" id="sorting">
+      <div class="section-heading section-heading-row">
+        <div><p class="section-kicker">02 — EKSPERIMEN SORTING</p><h2>Urutkan datanya.<br>Lihat selisihnya.</h2></div>
+        <div class="condition-control">
+          <span class="control-label">KONDISI INPUT</span>
+          <div class="segmented-control" role="group" aria-label="Pilih kondisi data sorting">
+            <button type="button" data-condition="Random" aria-pressed="true">Acak</button>
+            <button type="button" data-condition="Ascending" aria-pressed="false">Terurut</button>
+            <button type="button" data-condition="Descending" aria-pressed="false">Terbalik</button>
+          </div>
+        </div>
+      </div>
+      <p class="section-lead analysis-lead">Bubble Sort sederhana, Quick Sort efisien pada banyak kasus. Tapi susunan awal data bisa mengubah hasilnya secara drastis.</p>
+      <div class="chart-grid">
+        <article class="chart-card">
+          <div class="chart-card-heading"><div><span class="chart-index">A</span><h3>Waktu eksekusi</h3></div><span class="chart-unit">NANOSECOND</span></div>
+          <p class="chart-description">Rata-rata waktu untuk mengurutkan setiap ukuran data.</p>
+          <div class="chart-mount" id="sort-time-chart"><p class="chart-loading">Memuat data grafik…</p></div>
+          <div class="chart-legend" id="sort-time-legend"></div>
+        </article>
+        <article class="chart-card">
+          <div class="chart-card-heading"><div><span class="chart-index">B</span><h3>Jumlah perbandingan</h3></div><span class="chart-unit">OPERASI</span></div>
+          <p class="chart-description">Perbandingan elemen selama proses pengurutan.</p>
+          <div class="chart-mount" id="sort-comparisons-chart"><p class="chart-loading">Memuat data grafik…</p></div>
+          <div class="chart-legend" id="sort-comparisons-legend"></div>
+        </article>
+      </div>
+      <div class="data-table-wrap">
+        <div class="table-heading"><div><span class="chart-index">DATA</span><h3>Angka di balik grafik</h3></div><a href="results/hasil_sorting_kelompok8.csv" download>Unduh CSV <span aria-hidden="true">↓</span></a></div>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Algoritma</th><th>Ukuran data</th><th>Waktu rata-rata</th><th>Perbandingan</th></tr></thead>
+            <tbody id="sorting-table-body"><tr><td colspan="4">Memuat hasil sorting…</td></tr></tbody>
+          </table>
+        </div>
+        <p class="table-footnote" id="sorting-condition-note">Kondisi input: acak</p>
+      </div>
+    </section>
+
+    <section class="section section-search" id="searching">
+      <div class="section-heading section-heading-row">
+        <div><p class="section-kicker">03 — EKSPERIMEN SEARCHING</p><h2>Menemukan satu nilai,<br>dengan cara berbeda.</h2></div>
+        <div class="search-summary"><span class="summary-label">FOKUS PENGUJIAN</span><strong>N = 10.000</strong><small>data terurut ascending</small></div>
+      </div>
+      <p class="section-lead analysis-lead">Linear Search memeriksa elemen satu per satu. Interpolation Search memperkirakan posisi target—dengan syarat data sudah terurut.</p>
+      <div class="chart-grid">
+        <article class="chart-card">
+          <div class="chart-card-heading"><div><span class="chart-index">A</span><h3>Waktu pencarian</h3></div><span class="chart-unit">SKALA LOG</span></div>
+          <p class="chart-description">Perbedaan durasi terlihat lintas posisi target.</p>
+          <div class="chart-mount" id="search-time-chart"><p class="chart-loading">Memuat data grafik…</p></div>
+          <div class="chart-legend" id="search-time-legend"></div>
+        </article>
+        <article class="chart-card">
+          <div class="chart-card-heading"><div><span class="chart-index">B</span><h3>Jumlah perbandingan</h3></div><span class="chart-unit">SKALA LOG</span></div>
+          <p class="chart-description">Berapa kali algoritma perlu membandingkan nilai.</p>
+          <div class="chart-mount" id="search-comparisons-chart"><p class="chart-loading">Memuat data grafik…</p></div>
+          <div class="chart-legend" id="search-comparisons-legend"></div>
+        </article>
+      </div>
+      <div class="data-table-wrap">
+        <div class="table-heading"><div><span class="chart-index">N = 10K</span><h3>Rincian setiap target</h3></div><a href="results/hasil_searching_kelompok8.csv" download>Unduh CSV <span aria-hidden="true">↓</span></a></div>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Algoritma</th><th>Posisi target</th><th>Waktu rata-rata</th><th>Perbandingan</th></tr></thead>
+            <tbody id="searching-table-body"><tr><td colspan="4">Memuat hasil searching…</td></tr></tbody>
+          </table>
+        </div>
+        <p class="table-footnote">Perbandingan Interpolation Search mencakup cek rentang, kecocokan, dan arah pencarian.</p>
+      </div>
+    </section>
+
+    <section class="section section-complexity" id="kompleksitas">
+      <div class="section-heading">
+        <p class="section-kicker">04 — ANALISIS BIG-O</p>
+        <h2>Di balik angka,<br>ada pertumbuhan.</h2>
+      </div>
+      <div class="complexity-content">
+        <p class="section-lead">Kompleksitas membantu memprediksi perilaku algoritma saat jumlah data terus tumbuh—bukan hanya pada satu pengukuran.</p>
+        <div class="table-scroll complexity-table-wrap">
+          <table class="complexity-table">
+            <thead><tr><th>Algoritma</th><th>Best case</th><th>Average case</th><th>Worst case</th><th>Space</th></tr></thead>
+            <tbody>
+              <tr><th>Bubble Sort</th><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td></tr>
+              <tr><th>Quick Sort</th><td>O(n log n)</td><td>O(n log n)</td><td>O(n²)</td><td>O(log n)</td></tr>
+              <tr><th>Linear Search</th><td>O(1)</td><td>O(n)</td><td>O(n)</td><td>O(1)</td></tr>
+              <tr><th>Interpolation Search</th><td>O(1)</td><td>O(log log n)</td><td>O(n)</td><td>O(1)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <aside class="insight-note">
+          <span class="note-mark" aria-hidden="true">i</span>
+          <p><strong>Catatan dataset</strong>Rentang tahun hanya memiliki 37 nilai unik sehingga banyak duplikat. Dengan pivot elemen terakhir, Quick Sort dapat mendekati O(n²) pada data tertentu. Rata-rata O(log log n) Interpolation Search mengasumsikan distribusi data yang relatif merata.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="takeaway">
+      <div class="takeaway-label"><span class="eyebrow-dot"></span> INTI HASIL</div>
+      <div class="takeaway-content">
+        <h2>Algoritma terbaik?<br><span>Tergantung datanya.</span></h2>
+        <div class="takeaway-points">
+          <p><span>01</span>Quick Sort unggul pada data acak berukuran besar.</p>
+          <p><span>02</span>Bubble Sort sangat efisien jika data sudah terurut.</p>
+          <p><span>03</span>Interpolation Search memangkas perbandingan pada data terurut.</p>
+        </div>
+      </div>
+      <a class="takeaway-link" href="README.md">Baca laporan lengkap <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="footer-brand" href="#beranda">ALGOLAB <span>· KELOMPOK 8</span></a>
+    <span>Program Studi Informatika · Fakultas Teknik · Universitas Muhammadiyah Malang</span>
+    <a href="#beranda">Kembali ke atas ↑</a>
+  </footer>
+  <div class="data-status" id="data-status" role="status" aria-live="polite">Memuat data eksperimen…</div>
+</body>
+</html>

@@ -81,6 +81,17 @@ Perbandingan Interpolation Search mencakup cek rentang, cek kecocokan, dan cek a
 ![Skala linear](results/grafik_perbandingan_kelompok8.png)
 ![Skala log](results/log_grafik_perbandingan_kelompok8.png)
 
+## Dashboard Web (Netlify)
+Proyek ini juga memiliki dashboard statis interaktif di `index.html`. Dashboard membaca data CSV dari folder `results/` dan tidak memerlukan framework atau proses build.
+
+### Deploy ke Netlify
+1. Push proyek ini ke repository GitHub.
+2. Di Netlify, pilih **Add new site → Import an existing project** lalu hubungkan repository GitHub.
+3. Pilih branch `main`. Biarkan **Build command** kosong; **Publish directory** adalah `.` (sudah diatur di `netlify.toml`).
+4. Pilih **Deploy site**. Pastikan `index.html`, `app.js`, `styles.css`, dan folder `results/` ikut berada di root repository.
+
+Untuk mencoba secara lokal, jalankan server statis dari folder proyek, misalnya `python -m http.server 8000`, lalu buka `http://localhost:8000`. Jangan membuka `index.html` langsung sebagai file karena browser perlu mengambil CSV melalui HTTP.
+
 ## Kesimpulan
 - Pada data acak N = 10.000, Quick Sort jauh lebih cepat daripada Bubble Sort.
 - Pada data Ascending, Bubble Sort (early exit) jauh lebih cepat daripada Quick Sort.
