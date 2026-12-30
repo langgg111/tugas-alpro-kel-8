@@ -98,6 +98,8 @@ Semua grafik memakai empat ukuran data. Grafik searching menampilkan satu panel 
 ## Dashboard Web (Netlify)
 Proyek ini juga memiliki dashboard statis interaktif di `index.html`. Dashboard membaca data CSV dari folder `results/`, menampilkan indeks hasil pencarian, dan memungkinkan pemilihan posisi target untuk membandingkan seluruh ukuran data. Tidak memerlukan framework atau proses build.
 
+Dashboard yang sudah di-host dapat dibuka di [tugas-alpro-kel-8.netlify.app](https://tugas-alpro-kel-8.netlify.app).
+
 ### Deploy ke Netlify
 1. Push proyek ini ke repository GitHub.
 2. Di Netlify, pilih **Add new site → Import an existing project** lalu hubungkan repository GitHub.
