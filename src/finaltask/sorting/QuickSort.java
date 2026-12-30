@@ -1,8 +1,16 @@
-/** Quick Sort, partisi Lomuto, pivot elemen terakhir. */
-public class QuickSort {
-    private static long comparisons;
+package finaltask.sorting;
 
-    public static SortResult sort(int[] input) {
+/** Quick Sort, partisi Lomuto, pivot elemen terakhir. */
+public class QuickSort implements SortAlgorithm {
+    private long comparisons;
+
+    @Override
+    public String name() {
+        return "Quick Sort";
+    }
+
+    @Override
+    public SortResult sort(int[] input) {
         int[] a = input.clone();
         comparisons = 0;
         long start = System.nanoTime();
@@ -11,7 +19,7 @@ public class QuickSort {
     }
 
     // Rekursi hanya pada bagian yang lebih kecil agar kedalaman stack O(log n)
-    private static void quickSort(int[] a, int low, int high) {
+    private void quickSort(int[] a, int low, int high) {
         while (low < high) {
             int p = partition(a, low, high);
             if (p - low < high - p) {
@@ -24,7 +32,7 @@ public class QuickSort {
         }
     }
 
-    private static int partition(int[] a, int low, int high) {
+    private int partition(int[] a, int low, int high) {
         int pivot = a[high];
         int i = low;
         for (int j = low; j < high; j++) {

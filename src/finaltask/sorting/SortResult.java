@@ -1,3 +1,5 @@
+package finaltask.sorting;
+
 public class SortResult {
     public final int[] data;
     public final long comparisons;

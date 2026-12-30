@@ -1,3 +1,5 @@
+package finaltask.searching;
+
 public class SearchResult {
     public final int index; // -1 jika tidak ditemukan
     public final long comparisons;

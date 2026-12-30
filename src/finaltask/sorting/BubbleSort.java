@@ -1,5 +1,13 @@
-public class BubbleSort {
-    public static SortResult sort(int[] input) {
+package finaltask.sorting;
+
+public class BubbleSort implements SortAlgorithm {
+    @Override
+    public String name() {
+        return "Bubble Sort";
+    }
+
+    @Override
+    public SortResult sort(int[] input) {
         int[] a = input.clone();
         long comparisons = 0;
         long start = System.nanoTime();

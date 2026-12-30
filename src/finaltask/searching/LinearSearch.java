@@ -1,5 +1,13 @@
-public class LinearSearch {
-    public static SearchResult search(int[] a, int target) {
+package finaltask.searching;
+
+public class LinearSearch implements SearchAlgorithm {
+    @Override
+    public String name() {
+        return "Linear Search";
+    }
+
+    @Override
+    public SearchResult search(int[] a, int target) {
         long comparisons = 0;
         int index = -1;
         long start = System.nanoTime();

@@ -19,6 +19,14 @@ Ukuran uji: 100, 1.000, 5.000, 10.000. Waktu adalah rata-rata 5x `System.nanoTim
 - **Linear Search** (menemukan kemunculan pertama).
 - **Interpolation Search** pada data terurut (menemukan salah satu kemunculan, belum tentu yang pertama).
 
+## Struktur Program
+- `src/finaltask/generator/CaseStudy.java` menyimpan studi kasus Perpustakaan dan rentang tahun terbit.
+- `src/finaltask/generator/DataGenerator.java` membuat array `int[]` yang dapat direproduksi dengan seed 42.
+- `src/finaltask/sorting/` berisi interface `SortAlgorithm`, Bubble Sort, dan Quick Sort.
+- `src/finaltask/searching/` berisi interface `SearchAlgorithm`, Linear Search, dan Interpolation Search.
+- `src/finaltask/benchmark/BenchmarkRunner.java` menerima generator dan daftar algoritma, memvalidasi hasil, lalu menulis CSV.
+- `src/finaltask/Main.java` merangkai studi kasus dan implementasi algoritma.
+
 Benchmark searching menggunakan target dari indeks awal, tengah, dan akhir array ascending, serta `-1` untuk target yang tidak ditemukan. Karena tahun terbit memiliki duplikat, Linear Search dapat mengembalikan indeks kemunculan pertama, sedangkan Interpolation Search dapat mengembalikan indeks duplikat yang lain. CSV mencatat nilai target dan indeks hasil aktual.
 
 ## Kompleksitas
@@ -38,29 +46,29 @@ berlaku untuk data yang tersebar merata.
 | Algoritma | N | Kondisi | Waktu (ns) | Perbandingan |
 |---|---:|---|---:|---:|
 | Bubble Sort | 100 | Random | 6.220 | 4.884 |
-| Quick Sort | 100 | Random | 2.280 | 616 |
-| Bubble Sort | 100 | Ascending | 120 | 99 |
-| Quick Sort | 100 | Ascending | 4.600 | 4.950 |
-| Bubble Sort | 100 | Descending | 3.800 | 4.949 |
-| Quick Sort | 100 | Descending | 2.180 | 2.865 |
-| Bubble Sort | 1.000 | Random | 446.260 | 498.905 |
-| Quick Sort | 1.000 | Random | 19.080 | 19.200 |
-| Bubble Sort | 1.000 | Ascending | 320 | 999 |
-| Quick Sort | 1.000 | Ascending | 380.980 | 499.500 |
-| Bubble Sort | 1.000 | Descending | 311.600 | 499.149 |
-| Quick Sort | 1.000 | Descending | 109.200 | 148.778 |
-| Bubble Sort | 5.000 | Random | 7.984.780 | 12.469.297 |
-| Quick Sort | 5.000 | Random | 294.220 | 369.213 |
-| Bubble Sort | 5.000 | Ascending | 1.520 | 4.999 |
-| Quick Sort | 5.000 | Ascending | 9.345.060 | 12.497.500 |
-| Bubble Sort | 5.000 | Descending | 7.370.340 | 12.488.722 |
-| Quick Sort | 5.000 | Descending | 2.040.560 | 2.777.151 |
-| Bubble Sort | 10.000 | Random | 29.547.340 | 49.938.047 |
-| Quick Sort | 10.000 | Random | 996.120 | 1.413.918 |
-| Bubble Sort | 10.000 | Ascending | 3.820 | 9.999 |
-| Quick Sort | 10.000 | Ascending | 38.664.380 | 49.995.000 |
-| Bubble Sort | 10.000 | Descending | 28.880.140 | 49.958.415 |
-| Quick Sort | 10.000 | Descending | 11.818.140 | 15.717.428 |
+| Quick Sort | 100 | Random | 1.880 | 616 |
+| Bubble Sort | 100 | Ascending | 100 | 99 |
+| Quick Sort | 100 | Ascending | 3.280 | 4.950 |
+| Bubble Sort | 100 | Descending | 4.980 | 4.949 |
+| Quick Sort | 100 | Descending | 2.160 | 2.865 |
+| Bubble Sort | 1.000 | Random | 510.600 | 498.905 |
+| Quick Sort | 1.000 | Random | 22.200 | 19.200 |
+| Bubble Sort | 1.000 | Ascending | 580 | 999 |
+| Quick Sort | 1.000 | Ascending | 362.720 | 499.500 |
+| Bubble Sort | 1.000 | Descending | 378.060 | 499.149 |
+| Quick Sort | 1.000 | Descending | 145.900 | 148.778 |
+| Bubble Sort | 5.000 | Random | 8.501.500 | 12.469.297 |
+| Quick Sort | 5.000 | Random | 315.920 | 369.213 |
+| Bubble Sort | 5.000 | Ascending | 2.660 | 4.999 |
+| Quick Sort | 5.000 | Ascending | 7.525.220 | 12.497.500 |
+| Bubble Sort | 5.000 | Descending | 8.128.440 | 12.488.722 |
+| Quick Sort | 5.000 | Descending | 1.632.460 | 2.777.151 |
+| Bubble Sort | 10.000 | Random | 34.180.040 | 49.938.047 |
+| Quick Sort | 10.000 | Random | 960.100 | 1.413.918 |
+| Bubble Sort | 10.000 | Ascending | 3.100 | 9.999 |
+| Quick Sort | 10.000 | Ascending | 29.025.840 | 49.995.000 |
+| Bubble Sort | 10.000 | Descending | 31.683.860 | 49.958.415 |
+| Quick Sort | 10.000 | Descending | 8.858.860 | 15.717.428 |
 
 Catatan: waktu eksekusi bergantung perangkat dan akan berubah antar percobaan.
 Gunakan rata-rata yang tercetak pada CSV sebagai hasil eksperimen yang paling mutakhir.
@@ -68,14 +76,14 @@ Gunakan rata-rata yang tercetak pada CSV sebagai hasil eksperimen yang paling mu
 ## Hasil Searching (N = 10.000)
 | Algoritma | N | Posisi target | Nilai target | Waktu (ns) | Perbandingan | Indeks ditemukan |
 |---|---:|---|---:|---:|---:|---:|
-| Linear Search | 10.000 | Awal | 1990 | 40 | 1 | 0 |
-| Interpolation Search | 10.000 | Awal | 1990 | 280 | 3 | 0 |
-| Linear Search | 10.000 | Tengah | 2008 | 1.100 | 4.783 | 4.782 |
-| Interpolation Search | 10.000 | Tengah | 2008 | 220 | 3 | 4.999 |
-| Linear Search | 10.000 | Akhir | 2026 | 1.680 | 9.722 | 9.721 |
-| Interpolation Search | 10.000 | Akhir | 2026 | 220 | 3 | 9.999 |
-| Linear Search | 10.000 | Tidak Ditemukan | -1 | 1.900 | 10.000 | -1 |
-| Interpolation Search | 10.000 | Tidak Ditemukan | -1 | 100 | 1 | -1 |
+| Linear Search | 10.000 | Awal | 1990 | 60 | 1 | 0 |
+| Interpolation Search | 10.000 | Awal | 1990 | 1.340 | 3 | 0 |
+| Linear Search | 10.000 | Tengah | 2008 | 1.240 | 4.783 | 4.782 |
+| Interpolation Search | 10.000 | Tengah | 2008 | 60 | 3 | 4.999 |
+| Linear Search | 10.000 | Akhir | 2026 | 1.840 | 9.722 | 9.721 |
+| Interpolation Search | 10.000 | Akhir | 2026 | 0 | 3 | 9.999 |
+| Linear Search | 10.000 | Tidak Ditemukan | -1 | 1.400 | 10.000 | -1 |
+| Interpolation Search | 10.000 | Tidak Ditemukan | -1 | 0 | 1 | -1 |
 
 Perbandingan searching menghitung setiap pemeriksaan elemen terhadap target. Indeks `-1` berarti target tidak ditemukan. Waktu dapat berbeda antar perangkat dan percobaan.
 
@@ -106,10 +114,10 @@ Untuk mencoba secara lokal, jalankan server statis dari folder proyek, misalnya 
 
 ## Cara Menjalankan
 ```
-javac -d out src/*.java
-java -cp out Main
-java -cp out Main 2026
+javac -d out -sourcepath src src/finaltask/Main.java
+java -cp out finaltask.Main
+java -cp out finaltask.Main 2026
 python -m pip install matplotlib
 python scripts/plot_grafik.py
 ```
-Jalankan dari folder utama proyek. Argumen `2026` pada perintah kedua adalah contoh target; jika tanpa argumen, program memakai nilai tengah data. Di PowerShell gunakan `javac -d out .\src\*.java`.
+Jalankan dari folder utama proyek. Argumen `2026` adalah contoh target; jika tanpa argumen, program memakai nilai tengah data.

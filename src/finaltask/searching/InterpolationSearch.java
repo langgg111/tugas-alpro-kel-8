@@ -1,6 +1,14 @@
+package finaltask.searching;
+
 /** Membutuhkan data terurut ascending; comparisons menghitung cek nilai terhadap target. */
-public class InterpolationSearch {
-    public static SearchResult search(int[] a, int target) {
+public class InterpolationSearch implements SearchAlgorithm {
+    @Override
+    public String name() {
+        return "Interpolation Search";
+    }
+
+    @Override
+    public SearchResult search(int[] a, int target) {
         long comparisons = 0;
         int index = -1;
         long start = System.nanoTime();
