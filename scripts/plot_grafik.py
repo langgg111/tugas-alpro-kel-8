@@ -8,56 +8,89 @@ import matplotlib.pyplot as plt
 HASIL = Path(__file__).resolve().parent.parent / "results"
 UKURAN = [100, 1000, 5000, 10000]
 POSISI = ["Awal", "Tengah", "Akhir", "Tidak Ditemukan"]
+ALGORITMA_SORT = ["Bubble Sort", "Quick Sort"]
+ALGORITMA_CARI = ["Linear Search", "Interpolation Search"]
 WARNA = ["#2b6ca3", "#e08a2b"]
 
 
 def baca(nama, kolom):
     with open(HASIL / nama, newline="", encoding="utf-8") as f:
-        return {(r["Algoritma"], int(r["Ukuran"]), r[kolom]):
+        return {
+            (r["Algoritma"], int(r["Ukuran"]), r[kolom]):
                 (float(r["RataRataWaktuNs"]), int(r["Perbandingan"]))
-                for r in csv.DictReader(f)}
+            for r in csv.DictReader(f)
+        }
 
 
-def gambar(log):
-    sort = baca("hasil_sorting_kelompok8.csv", "Kondisi")
-    cari = baca("hasil_searching_kelompok8.csv", "PosisiTarget")
-    fig, ax = plt.subplots(2, 2, figsize=(14, 9), constrained_layout=True)
-    fig.suptitle("Kelompok 8 - Studi Kasus Perpustakaan (rata-rata 5x)"
-                 + (" - skala log" if log else ""), fontweight="bold")
+def label_ukuran(axis):
+    axis.set_xticks(UKURAN, [f"{n:,}".replace(",", ".") for n in UKURAN])
+    axis.set_xlabel("Ukuran data (N)")
 
-    for kol, judul in enumerate(["Waktu Sorting, data Random (ns)",
-                                 "Perbandingan Sorting, data Random"]):
-        a = ax[0, kol]
-        for algo, warna in zip(["Bubble Sort", "Quick Sort"], WARNA):
-            a.plot(UKURAN, [sort[algo, n, "Random"][kol] for n in UKURAN],
-                   marker="o", color=warna, label=algo)
-        a.set_title(judul)
-        a.set_xlabel("Ukuran data (N)")
 
-    for kol, judul in enumerate(["Waktu Searching, N = 10.000 (ns)",
-                                 "Perbandingan Searching, N = 10.000"]):
-        a = ax[1, kol]
-        for i, (algo, warna) in enumerate(zip(["Linear Search", "Interpolation Search"], WARNA)):
-            nilai = [cari[algo, 10000, p][kol] for p in POSISI]
-            batang = a.bar([x + (i - 0.5) * 0.38 for x in range(4)], nilai, 0.38,
-                           color=warna, label=algo)
-            a.bar_label(batang, labels=[f"{v:,.0f}".replace(",", ".") for v in nilai], fontsize=8)
-        a.set_xticks(range(4), POSISI)
-        a.set_title(judul)
+def gambar_sorting(sort, kolom, judul, nama_file):
+    fig, axis = plt.subplots(figsize=(8, 4.8), constrained_layout=True)
+    for algo, warna in zip(ALGORITMA_SORT, WARNA):
+        axis.plot(
+            UKURAN,
+            [sort[algo, n, "Random"][kolom] for n in UKURAN],
+            marker="o",
+            linewidth=2,
+            color=warna,
+            label=algo,
+        )
+    axis.set_title(judul)
+    label_ukuran(axis)
+    axis.set_ylabel("Nanodetik" if kolom == 0 else "Jumlah perbandingan")
+    axis.grid(axis="y", alpha=0.3)
+    axis.legend()
+    axis.margins(y=0.15)
+    fig.savefig(HASIL / nama_file, dpi=200)
+    plt.close(fig)
 
-    for a in ax.flat:
-        a.grid(axis="y", alpha=0.3)
-        a.legend()
-        if log:
-            a.set_yscale("symlog")
-        a.margins(y=0.12)
 
-    nama = ("log_" if log else "") + "grafik_perbandingan_kelompok8.png"
-    fig.savefig(HASIL / nama, dpi=200)
+def gambar_searching(cari, kolom, judul, nama_file):
+    fig, axes = plt.subplots(2, 2, figsize=(12, 8), sharex=True, constrained_layout=True)
+    for axis, posisi in zip(axes.flat, POSISI):
+        for algo, warna in zip(ALGORITMA_CARI, WARNA):
+            axis.plot(
+                UKURAN,
+                [cari[algo, n, posisi][kolom] for n in UKURAN],
+                marker="o",
+                linewidth=2,
+                color=warna,
+                label=algo,
+            )
+        axis.set_title(f"Target: {posisi}")
+        label_ukuran(axis)
+        axis.set_ylabel("Nanodetik" if kolom == 0 else "Jumlah perbandingan")
+        axis.set_yscale("symlog", linthresh=1)
+        axis.grid(axis="y", alpha=0.3)
+        axis.legend(fontsize=8)
+        axis.margins(y=0.18)
+
+    fig.suptitle(f"{judul} — empat ukuran data (skala symlog)", fontweight="bold")
+    fig.savefig(HASIL / nama_file, dpi=200)
     plt.close(fig)
 
 
 if __name__ == "__main__":
-    gambar(False)
-    gambar(True)
-    print("Grafik tersimpan di folder results/")
+    sorting = baca("hasil_sorting_kelompok8.csv", "Kondisi")
+    searching = baca("hasil_searching_kelompok8.csv", "PosisiTarget")
+
+    gambar_sorting(
+        sorting, 0, "Waktu Sorting — Data Random",
+        "grafik_waktu_sorting_kelompok8.png",
+    )
+    gambar_sorting(
+        sorting, 1, "Perbandingan Sorting — Data Random",
+        "grafik_perbandingan_sorting_kelompok8.png",
+    )
+    gambar_searching(
+        searching, 0, "Waktu Searching",
+        "grafik_waktu_searching_kelompok8.png",
+    )
+    gambar_searching(
+        searching, 1, "Perbandingan Searching",
+        "grafik_perbandingan_searching_kelompok8.png",
+    )
+    print("Empat grafik tersimpan di folder results/")

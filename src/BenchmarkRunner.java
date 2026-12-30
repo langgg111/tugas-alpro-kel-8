@@ -18,7 +18,7 @@ public class BenchmarkRunner {
         try (PrintWriter sortCsv = new PrintWriter("results/hasil_sorting_kelompok8.csv");
              PrintWriter searchCsv = new PrintWriter("results/hasil_searching_kelompok8.csv")) {
             sortCsv.println("Algoritma,Ukuran,Kondisi,RataRataWaktuNs,Perbandingan");
-            searchCsv.println("Algoritma,Ukuran,PosisiTarget,RataRataWaktuNs,Perbandingan");
+            searchCsv.println("Algoritma,Ukuran,PosisiTarget,NilaiTarget,RataRataWaktuNs,Perbandingan,IndeksDitemukan");
 
             for (int n : UKURAN) {
                 int[] acak = Arrays.copyOf(utama, n);
@@ -36,8 +36,8 @@ public class BenchmarkRunner {
                 int[] target = {naik[0], naik[n / 2], naik[n - 1], -1};
                 for (int i = 0; i < target.length; i++) {
                     int t = target[i];
-                    ukurSearch(searchCsv, "Linear Search", a -> LinearSearch.search(a, t), naik, posisi[i]);
-                    ukurSearch(searchCsv, "Interpolation Search", a -> InterpolationSearch.search(a, t), naik, posisi[i]);
+                    ukurSearch(searchCsv, "Linear Search", a -> LinearSearch.search(a, t), naik, posisi[i], t);
+                    ukurSearch(searchCsv, "Interpolation Search", a -> InterpolationSearch.search(a, t), naik, posisi[i], t);
                 }
             }
         }
@@ -73,14 +73,33 @@ public class BenchmarkRunner {
     }
 
     private static void ukurSearch(PrintWriter csv, String nama, Function<int[], SearchResult> algo,
-                                   int[] data, String posisi) {
+                                   int[] data, String posisi, int target) {
         long total = 0;
         SearchResult hasil = null;
         for (int r = 0; r < ULANG; r++) {
             hasil = algo.apply(data);
+            validasiSearch(nama, hasil, data, target);
             total += hasil.timeNs;
         }
-        tulis(csv, nama, data.length, posisi, (double) total / ULANG, hasil.comparisons);
+        tulisSearch(csv, nama, data.length, posisi, target, (double) total / ULANG,
+                hasil.comparisons, hasil.index);
+    }
+
+    private static void validasiSearch(String nama, SearchResult hasil, int[] data, int target) {
+        boolean targetAda = Arrays.binarySearch(data, target) >= 0;
+        boolean indeksValid = hasil.index >= 0 && hasil.index < data.length && data[hasil.index] == target;
+        if (hasil.index < -1 || (hasil.index >= 0) != targetAda || (hasil.index >= 0 && !indeksValid)) {
+            throw new IllegalStateException(nama + " menghasilkan indeks pencarian yang salah");
+        }
+    }
+
+    private static void tulisSearch(PrintWriter csv, String nama, int n, String posisi, int target,
+                                   double waktu, long banding, int indeks) {
+        csv.printf(Locale.US, "%s,%d,%s,%d,%.0f,%d,%d%n",
+                nama, n, posisi, target, waktu, banding, indeks);
+        String hasil = indeks >= 0 ? "indeks " + indeks : "tidak ditemukan";
+        System.out.printf(Locale.US, "%-20s n=%-5d %-15s target=%-5d %12.0f ns  %d perbandingan  %s%n",
+                nama, n, posisi, target, waktu, banding, hasil);
     }
 
     private static void tulis(PrintWriter csv, String nama, int n, String label, double waktu, long banding) {

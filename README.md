@@ -19,6 +19,8 @@ Ukuran uji: 100, 1.000, 5.000, 10.000. Waktu adalah rata-rata 5x `System.nanoTim
 - **Linear Search** (menemukan kemunculan pertama).
 - **Interpolation Search** pada data terurut (menemukan salah satu kemunculan, belum tentu yang pertama).
 
+Benchmark searching menggunakan target dari indeks awal, tengah, dan akhir array ascending, serta `-1` untuk target yang tidak ditemukan. Karena tahun terbit memiliki duplikat, Linear Search dapat mengembalikan indeks kemunculan pertama, sedangkan Interpolation Search dapat mengembalikan indeks duplikat yang lain. CSV mencatat nilai target dan indeks hasil aktual.
+
 ## Kompleksitas
 | Algoritma | Best | Average | Worst | Space |
 |---|---|---|---|---|
@@ -35,54 +37,58 @@ berlaku untuk data yang tersebar merata.
 ## Hasil Sorting
 | Algoritma | N | Kondisi | Waktu (ns) | Perbandingan |
 |---|---:|---|---:|---:|
-| Bubble Sort | 100 | Random | 5.620 | 4.884 |
-| Quick Sort | 100 | Random | 1.720 | 616 |
-| Bubble Sort | 100 | Ascending | 80 | 99 |
-| Quick Sort | 100 | Ascending | 4.920 | 4.950 |
-| Bubble Sort | 100 | Descending | 5.080 | 4.949 |
-| Quick Sort | 100 | Descending | 3.560 | 2.865 |
-| Bubble Sort | 1.000 | Random | 471.300 | 498.905 |
-| Quick Sort | 1.000 | Random | 24.980 | 19.200 |
-| Bubble Sort | 1.000 | Ascending | 660 | 999 |
-| Quick Sort | 1.000 | Ascending | 326.100 | 499.500 |
-| Bubble Sort | 1.000 | Descending | 412.120 | 499.149 |
-| Quick Sort | 1.000 | Descending | 88.340 | 148.778 |
-| Bubble Sort | 5.000 | Random | 9.013.360 | 12.469.297 |
-| Quick Sort | 5.000 | Random | 330.700 | 369.213 |
-| Bubble Sort | 5.000 | Ascending | 1.840 | 4.999 |
-| Quick Sort | 5.000 | Ascending | 7.539.740 | 12.497.500 |
-| Bubble Sort | 5.000 | Descending | 8.263.700 | 12.488.722 |
-| Quick Sort | 5.000 | Descending | 1.782.200 | 2.777.151 |
-| Bubble Sort | 10.000 | Random | 31.762.840 | 49.938.047 |
-| Quick Sort | 10.000 | Random | 1.008.300 | 1.413.918 |
-| Bubble Sort | 10.000 | Ascending | 3.520 | 9.999 |
-| Quick Sort | 10.000 | Ascending | 27.929.500 | 49.995.000 |
-| Bubble Sort | 10.000 | Descending | 32.069.620 | 49.958.415 |
-| Quick Sort | 10.000 | Descending | 8.816.580 | 15.717.428 |
+| Bubble Sort | 100 | Random | 6.220 | 4.884 |
+| Quick Sort | 100 | Random | 2.280 | 616 |
+| Bubble Sort | 100 | Ascending | 120 | 99 |
+| Quick Sort | 100 | Ascending | 4.600 | 4.950 |
+| Bubble Sort | 100 | Descending | 3.800 | 4.949 |
+| Quick Sort | 100 | Descending | 2.180 | 2.865 |
+| Bubble Sort | 1.000 | Random | 446.260 | 498.905 |
+| Quick Sort | 1.000 | Random | 19.080 | 19.200 |
+| Bubble Sort | 1.000 | Ascending | 320 | 999 |
+| Quick Sort | 1.000 | Ascending | 380.980 | 499.500 |
+| Bubble Sort | 1.000 | Descending | 311.600 | 499.149 |
+| Quick Sort | 1.000 | Descending | 109.200 | 148.778 |
+| Bubble Sort | 5.000 | Random | 7.984.780 | 12.469.297 |
+| Quick Sort | 5.000 | Random | 294.220 | 369.213 |
+| Bubble Sort | 5.000 | Ascending | 1.520 | 4.999 |
+| Quick Sort | 5.000 | Ascending | 9.345.060 | 12.497.500 |
+| Bubble Sort | 5.000 | Descending | 7.370.340 | 12.488.722 |
+| Quick Sort | 5.000 | Descending | 2.040.560 | 2.777.151 |
+| Bubble Sort | 10.000 | Random | 29.547.340 | 49.938.047 |
+| Quick Sort | 10.000 | Random | 996.120 | 1.413.918 |
+| Bubble Sort | 10.000 | Ascending | 3.820 | 9.999 |
+| Quick Sort | 10.000 | Ascending | 38.664.380 | 49.995.000 |
+| Bubble Sort | 10.000 | Descending | 28.880.140 | 49.958.415 |
+| Quick Sort | 10.000 | Descending | 11.818.140 | 15.717.428 |
 
 Catatan: waktu eksekusi bergantung perangkat dan akan berubah antar percobaan.
 Gunakan rata-rata yang tercetak pada CSV sebagai hasil eksperimen yang paling mutakhir.
 
 ## Hasil Searching (N = 10.000)
-| Algoritma | N | PosisiTarget | Waktu (ns) | Perbandingan |
-|---|---:|---|---:|---:|
-| Linear Search | 10.000 | Awal | 80 | 1 |
-| Interpolation Search | 10.000 | Awal | 20 | 2 |
-| Linear Search | 10.000 | Tengah | 36.020 | 4.783 |
-| Interpolation Search | 10.000 | Tengah | 60 | 2 |
-| Linear Search | 10.000 | Akhir | 63.100 | 9.722 |
-| Interpolation Search | 10.000 | Akhir | 100 | 2 |
-| Linear Search | 10.000 | Tidak Ditemukan | 65.500 | 10.000 |
-| Interpolation Search | 10.000 | Tidak Ditemukan | 60 | 0 |
+| Algoritma | N | Posisi target | Nilai target | Waktu (ns) | Perbandingan | Indeks ditemukan |
+|---|---:|---|---:|---:|---:|---:|
+| Linear Search | 10.000 | Awal | 1990 | 40 | 1 | 0 |
+| Interpolation Search | 10.000 | Awal | 1990 | 280 | 3 | 0 |
+| Linear Search | 10.000 | Tengah | 2008 | 1.100 | 4.783 | 4.782 |
+| Interpolation Search | 10.000 | Tengah | 2008 | 220 | 3 | 4.999 |
+| Linear Search | 10.000 | Akhir | 2026 | 1.680 | 9.722 | 9.721 |
+| Interpolation Search | 10.000 | Akhir | 2026 | 220 | 3 | 9.999 |
+| Linear Search | 10.000 | Tidak Ditemukan | -1 | 1.900 | 10.000 | -1 |
+| Interpolation Search | 10.000 | Tidak Ditemukan | -1 | 100 | 1 | -1 |
 
-Perbandingan Interpolation Search mencakup cek rentang, cek kecocokan, dan cek arah.
+Perbandingan searching menghitung setiap pemeriksaan elemen terhadap target. Indeks `-1` berarti target tidak ditemukan. Waktu dapat berbeda antar perangkat dan percobaan.
 
 ## Grafik
-![Skala linear](results/grafik_perbandingan_kelompok8.png)
-![Skala log](results/log_grafik_perbandingan_kelompok8.png)
+Semua grafik memakai empat ukuran data. Grafik searching menampilkan satu panel untuk setiap posisi target.
+
+![Waktu sorting](results/grafik_waktu_sorting_kelompok8.png)
+![Perbandingan sorting](results/grafik_perbandingan_sorting_kelompok8.png)
+![Waktu searching](results/grafik_waktu_searching_kelompok8.png)
+![Perbandingan searching](results/grafik_perbandingan_searching_kelompok8.png)
 
 ## Dashboard Web (Netlify)
-Proyek ini juga memiliki dashboard statis interaktif di `index.html`. Dashboard membaca data CSV dari folder `results/` dan tidak memerlukan framework atau proses build.
+Proyek ini juga memiliki dashboard statis interaktif di `index.html`. Dashboard membaca data CSV dari folder `results/`, menampilkan indeks hasil pencarian, dan memungkinkan pemilihan posisi target untuk membandingkan seluruh ukuran data. Tidak memerlukan framework atau proses build.
 
 ### Deploy ke Netlify
 1. Push proyek ini ke repository GitHub.
@@ -102,7 +108,8 @@ Untuk mencoba secara lokal, jalankan server statis dari folder proyek, misalnya 
 ```
 javac -d out src/*.java
 java -cp out Main
+java -cp out Main 2026
 python -m pip install matplotlib
 python scripts/plot_grafik.py
 ```
-Jalankan dari folder utama proyek. Di PowerShell gunakan `javac -d out .\src\*.java`.
+Jalankan dari folder utama proyek. Argumen `2026` pada perintah kedua adalah contoh target; jika tanpa argumen, program memakai nilai tengah data. Di PowerShell gunakan `javac -d out .\src\*.java`.

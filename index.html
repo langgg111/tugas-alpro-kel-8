@@ -168,32 +168,43 @@
     <section class="section section-search" id="searching">
       <div class="section-heading section-heading-row">
         <div><p class="section-kicker">03 — EKSPERIMEN SEARCHING</p><h2>Menemukan satu nilai,<br>dengan cara berbeda.</h2></div>
-        <div class="search-summary"><span class="summary-label">FOKUS PENGUJIAN</span><strong>N = 10.000</strong><small>data terurut ascending</small></div>
+        <div class="search-controls">
+          <div class="search-summary"><span class="summary-label">UKURAN DATA</span><strong>100 — 10.000</strong><small>empat ukuran · ascending</small></div>
+          <div class="condition-control">
+            <span class="control-label">POSISI TARGET</span>
+            <div class="segmented-control" role="group" aria-label="Pilih posisi target searching">
+              <button type="button" data-search-position="Awal" aria-pressed="true">Awal</button>
+              <button type="button" data-search-position="Tengah" aria-pressed="false">Tengah</button>
+              <button type="button" data-search-position="Akhir" aria-pressed="false">Akhir</button>
+              <button type="button" data-search-position="Tidak Ditemukan" aria-pressed="false">Tidak ada</button>
+            </div>
+          </div>
+        </div>
       </div>
       <p class="section-lead analysis-lead">Linear Search memeriksa elemen satu per satu. Interpolation Search memperkirakan posisi target—dengan syarat data sudah terurut.</p>
       <div class="chart-grid">
         <article class="chart-card">
-          <div class="chart-card-heading"><div><span class="chart-index">A</span><h3>Waktu pencarian</h3></div><span class="chart-unit">SKALA LOG</span></div>
-          <p class="chart-description">Perbedaan durasi terlihat lintas posisi target.</p>
+          <div class="chart-card-heading"><div><span class="chart-index">A</span><h3>Waktu pencarian</h3></div><span class="chart-unit">NANOSECOND · SKALA LOG</span></div>
+          <p class="chart-description">Dua algoritma pada posisi target terpilih, untuk empat ukuran data.</p>
           <div class="chart-mount" id="search-time-chart"><p class="chart-loading">Memuat data grafik…</p></div>
           <div class="chart-legend" id="search-time-legend"></div>
         </article>
         <article class="chart-card">
-          <div class="chart-card-heading"><div><span class="chart-index">B</span><h3>Jumlah perbandingan</h3></div><span class="chart-unit">SKALA LOG</span></div>
-          <p class="chart-description">Berapa kali algoritma perlu membandingkan nilai.</p>
+          <div class="chart-card-heading"><div><span class="chart-index">B</span><h3>Jumlah perbandingan</h3></div><span class="chart-unit">OPERASI · SKALA LOG</span></div>
+          <p class="chart-description">Perbandingan nilai terhadap target untuk setiap ukuran data.</p>
           <div class="chart-mount" id="search-comparisons-chart"><p class="chart-loading">Memuat data grafik…</p></div>
           <div class="chart-legend" id="search-comparisons-legend"></div>
         </article>
       </div>
       <div class="data-table-wrap">
-        <div class="table-heading"><div><span class="chart-index">N = 10K</span><h3>Rincian setiap target</h3></div><a href="results/hasil_searching_kelompok8.csv" download>Unduh CSV <span aria-hidden="true">↓</span></a></div>
+        <div class="table-heading"><div><span class="chart-index" id="search-table-position">AWAL</span><h3>Hasil pada semua ukuran data</h3></div><a href="results/hasil_searching_kelompok8.csv" download>Unduh CSV <span aria-hidden="true">↓</span></a></div>
         <div class="table-scroll">
           <table>
-            <thead><tr><th>Algoritma</th><th>Posisi target</th><th>Waktu rata-rata</th><th>Perbandingan</th></tr></thead>
-            <tbody id="searching-table-body"><tr><td colspan="4">Memuat hasil searching…</td></tr></tbody>
+            <thead><tr><th>Algoritma</th><th>Ukuran data</th><th>Nilai target</th><th>Indeks hasil</th><th>Waktu rata-rata</th><th>Perbandingan</th></tr></thead>
+            <tbody id="searching-table-body"><tr><td colspan="6">Memuat hasil searching…</td></tr></tbody>
           </table>
         </div>
-        <p class="table-footnote">Perbandingan Interpolation Search mencakup cek rentang, kecocokan, dan arah pencarian.</p>
+        <p class="table-footnote">Target diambil dari indeks awal, tengah, atau akhir array ascending. Karena tahun terbit berduplikasi, indeks hasil dapat berbeda; Linear Search mengembalikan kemunculan pertama. Perbandingan menghitung setiap cek nilai terhadap target.</p>
       </div>
     </section>
 

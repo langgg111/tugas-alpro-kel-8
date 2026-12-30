@@ -1,33 +1,33 @@
-Algoritma,Ukuran,PosisiTarget,RataRataWaktuNs,Perbandingan
-Linear Search,100,Awal,20,1
-Interpolation Search,100,Awal,40,2
-Linear Search,100,Tengah,100,47
-Interpolation Search,100,Tengah,100,5
-Linear Search,100,Akhir,20,97
-Interpolation Search,100,Akhir,0,2
-Linear Search,100,Tidak Ditemukan,32600,100
-Interpolation Search,100,Tidak Ditemukan,7260,0
-Linear Search,1000,Awal,40,1
-Interpolation Search,1000,Awal,380,2
-Linear Search,1000,Tengah,740,496
-Interpolation Search,1000,Tengah,340,5
-Linear Search,1000,Akhir,1300,974
-Interpolation Search,1000,Akhir,240,2
-Linear Search,1000,Tidak Ditemukan,2500,1000
-Interpolation Search,1000,Tidak Ditemukan,200,0
-Linear Search,5000,Awal,40,1
-Interpolation Search,5000,Awal,260,2
-Linear Search,5000,Tengah,3420,2366
-Interpolation Search,5000,Tengah,280,2
-Linear Search,5000,Akhir,15500,4870
-Interpolation Search,5000,Akhir,280,2
-Linear Search,5000,Tidak Ditemukan,6840,5000
-Interpolation Search,5000,Tidak Ditemukan,120,0
-Linear Search,10000,Awal,80,1
-Interpolation Search,10000,Awal,20,2
-Linear Search,10000,Tengah,36020,4783
-Interpolation Search,10000,Tengah,60,2
-Linear Search,10000,Akhir,63100,9722
-Interpolation Search,10000,Akhir,100,2
-Linear Search,10000,Tidak Ditemukan,65500,10000
-Interpolation Search,10000,Tidak Ditemukan,60,0
+Algoritma,Ukuran,PosisiTarget,NilaiTarget,RataRataWaktuNs,Perbandingan,IndeksDitemukan
+Linear Search,100,Awal,1990,80,1,0
+Interpolation Search,100,Awal,1990,20,3,0
+Linear Search,100,Tengah,2010,80,47,46
+Interpolation Search,100,Tengah,2010,100,7,49
+Linear Search,100,Akhir,2026,100,97,96
+Interpolation Search,100,Akhir,2026,60,3,99
+Linear Search,100,Tidak Ditemukan,-1,14680,100,-1
+Interpolation Search,100,Tidak Ditemukan,-1,4220,1,-1
+Linear Search,1000,Awal,1990,180,1,0
+Interpolation Search,1000,Awal,1990,340,3,0
+Linear Search,1000,Tengah,2010,8440,496,495
+Interpolation Search,1000,Tengah,2010,580,7,527
+Linear Search,1000,Akhir,2026,2780,974,973
+Interpolation Search,1000,Akhir,2026,320,3,999
+Linear Search,1000,Tidak Ditemukan,-1,10440,1000,-1
+Interpolation Search,1000,Tidak Ditemukan,-1,100,1,-1
+Linear Search,5000,Awal,1990,40,1,0
+Interpolation Search,5000,Awal,1990,360,3,0
+Linear Search,5000,Tengah,2008,18480,2366,2365
+Interpolation Search,5000,Tengah,2008,220,3,2499
+Linear Search,5000,Akhir,2026,30060,4870,4869
+Interpolation Search,5000,Akhir,2026,320,3,4999
+Linear Search,5000,Tidak Ditemukan,-1,20980,5000,-1
+Interpolation Search,5000,Tidak Ditemukan,-1,220,1,-1
+Linear Search,10000,Awal,1990,40,1,0
+Interpolation Search,10000,Awal,1990,280,3,0
+Linear Search,10000,Tengah,2008,1100,4783,4782
+Interpolation Search,10000,Tengah,2008,220,3,4999
+Linear Search,10000,Akhir,2026,1680,9722,9721
+Interpolation Search,10000,Akhir,2026,220,3,9999
+Linear Search,10000,Tidak Ditemukan,-1,1900,10000,-1
+Interpolation Search,10000,Tidak Ditemukan,-1,100,1,-1

@@ -9,6 +9,7 @@ const numberFormat = new Intl.NumberFormat("id-ID");
 let sortingRows = [];
 let searchingRows = [];
 let activeCondition = "Random";
+let activeSearchPosition = "Awal";
 
 function parseCsvRow(line) {
   const fields = [];
@@ -163,7 +164,7 @@ function renderSorting(condition) {
     name,
     values: sizes.map((size) => Number(rows.find((row) => row.Algoritma === name && Number(row.Ukuran) === size)?.[field] ?? 0))
   }));
-  const sizeLabels = sizes.map((size) => size >= 1000 ? `${size / 1000}K` : String(size));
+  const sizeLabels = sizes.map(formatNumber);
 
   renderLineChart("sort-time-chart", sizeLabels, seriesFor("RataRataWaktuNs"), {
     title: `Waktu sorting pada data ${condition}`,
@@ -190,29 +191,27 @@ function renderSorting(condition) {
   });
 }
 
-function renderSearching() {
+function renderSearching(position = activeSearchPosition) {
+  activeSearchPosition = position;
   const rows = searchingRows
-    .filter((row) => Number(row.Ukuran) === 10000)
-    .sort((left, right) => {
-      const positionOrder = ["Awal", "Tengah", "Akhir", "Tidak Ditemukan"];
-      return positionOrder.indexOf(left.PosisiTarget) - positionOrder.indexOf(right.PosisiTarget);
-    });
-  const positions = ["Awal", "Tengah", "Akhir", "Tidak Ditemukan"];
+    .filter((row) => row.PosisiTarget === position)
+    .sort((left, right) => Number(left.Ukuran) - Number(right.Ukuran));
+  const sizes = [...new Set(rows.map((row) => Number(row.Ukuran)))];
   const algorithms = ["Linear Search", "Interpolation Search"];
   const seriesFor = (field) => algorithms.map((name) => ({
     name,
-    values: positions.map((position) => Number(rows.find((row) => row.Algoritma === name && row.PosisiTarget === position)?.[field] ?? 0))
+    values: sizes.map((size) => Number(rows.find((row) => row.Algoritma === name && Number(row.Ukuran) === size)?.[field] ?? 0))
   }));
-  const labels = ["Awal", "Tengah", "Akhir", "Tidak ada"];
+  const sizeLabels = sizes.map(formatNumber);
 
-  renderLineChart("search-time-chart", labels, seriesFor("RataRataWaktuNs"), {
-    title: "Waktu searching untuk setiap posisi target",
+  renderLineChart("search-time-chart", sizeLabels, seriesFor("RataRataWaktuNs"), {
+    title: `Waktu searching dengan target ${position.toLowerCase()}`,
     unit: "ns",
     logarithmic: true,
     legendId: "search-time-legend"
   });
-  renderLineChart("search-comparisons-chart", labels, seriesFor("Perbandingan"), {
-    title: "Jumlah perbandingan searching untuk setiap posisi target",
+  renderLineChart("search-comparisons-chart", sizeLabels, seriesFor("Perbandingan"), {
+    title: `Jumlah perbandingan searching dengan target ${position.toLowerCase()}`,
     unit: "perbandingan",
     logarithmic: true,
     legendId: "search-comparisons-legend"
@@ -222,10 +221,16 @@ function renderSearching() {
   tableBody.replaceChildren();
   rows.forEach((row) => addTableRow(tableBody, [
     row.Algoritma,
-    row.PosisiTarget,
+    formatNumber(Number(row.Ukuran)),
+    formatNumber(Number(row.NilaiTarget)),
+    Number(row.IndeksDitemukan) < 0 ? "Tidak ditemukan" : formatNumber(Number(row.IndeksDitemukan)),
     `${formatNumber(Number(row.RataRataWaktuNs))} ns`,
     formatNumber(Number(row.Perbandingan))
   ]));
+  document.getElementById("search-table-position").textContent = position.toUpperCase();
+  document.querySelectorAll("[data-search-position]").forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.searchPosition === position));
+  });
 }
 
 function showStatus(message, isError = false) {
@@ -246,6 +251,9 @@ async function initializeDashboard() {
     ]);
     if (!sortingRows.length || !searchingRows.length) {
       throw new Error("Data eksperimen belum lengkap.");
+    }
+    if (!searchingRows.every((row) => "NilaiTarget" in row && "IndeksDitemukan" in row)) {
+      throw new Error("CSV searching perlu dibuat ulang agar memuat nilai target dan indeks hasil.");
     }
 
     renderSorting(activeCondition);
@@ -271,6 +279,12 @@ async function initializeDashboard() {
 document.querySelectorAll("[data-condition]").forEach((button) => {
   button.addEventListener("click", () => {
     if (sortingRows.length) renderSorting(button.dataset.condition);
+  });
+});
+
+document.querySelectorAll("[data-search-position]").forEach((button) => {
+  button.addEventListener("click", () => {
+    if (searchingRows.length) renderSearching(button.dataset.searchPosition);
   });
 });
 
