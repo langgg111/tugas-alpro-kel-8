@@ -1,33 +1,33 @@
 Algoritma,Ukuran,PosisiTarget,RataRataWaktuNs,Perbandingan
-Linear Search,100,Awal,0,1
-Interpolation Search,100,Awal,80,2
-Linear Search,100,Tengah,20,47
+Linear Search,100,Awal,20,1
+Interpolation Search,100,Awal,40,2
+Linear Search,100,Tengah,100,47
 Interpolation Search,100,Tengah,100,5
-Linear Search,100,Akhir,80,97
-Interpolation Search,100,Akhir,20,2
-Linear Search,100,Tidak Ditemukan,18060,100
-Interpolation Search,100,Tidak Ditemukan,5660,0
-Linear Search,1000,Awal,240,1
-Interpolation Search,1000,Awal,460,2
-Linear Search,1000,Tengah,9100,496
-Interpolation Search,1000,Tengah,480,5
-Linear Search,1000,Akhir,10120,974
-Interpolation Search,1000,Akhir,320,2
-Linear Search,1000,Tidak Ditemukan,1560,1000
-Interpolation Search,1000,Tidak Ditemukan,680,0
-Linear Search,5000,Awal,20,1
-Interpolation Search,5000,Awal,440,2
-Linear Search,5000,Tengah,10480,2366
-Interpolation Search,5000,Tengah,400,2
-Linear Search,5000,Akhir,21180,4870
-Interpolation Search,5000,Akhir,300,2
-Linear Search,5000,Tidak Ditemukan,21560,5000
-Interpolation Search,5000,Tidak Ditemukan,200,0
+Linear Search,100,Akhir,20,97
+Interpolation Search,100,Akhir,0,2
+Linear Search,100,Tidak Ditemukan,32600,100
+Interpolation Search,100,Tidak Ditemukan,7260,0
+Linear Search,1000,Awal,40,1
+Interpolation Search,1000,Awal,380,2
+Linear Search,1000,Tengah,740,496
+Interpolation Search,1000,Tengah,340,5
+Linear Search,1000,Akhir,1300,974
+Interpolation Search,1000,Akhir,240,2
+Linear Search,1000,Tidak Ditemukan,2500,1000
+Interpolation Search,1000,Tidak Ditemukan,200,0
+Linear Search,5000,Awal,40,1
+Interpolation Search,5000,Awal,260,2
+Linear Search,5000,Tengah,3420,2366
+Interpolation Search,5000,Tengah,280,2
+Linear Search,5000,Akhir,15500,4870
+Interpolation Search,5000,Akhir,280,2
+Linear Search,5000,Tidak Ditemukan,6840,5000
+Interpolation Search,5000,Tidak Ditemukan,120,0
 Linear Search,10000,Awal,80,1
-Interpolation Search,10000,Awal,360,2
-Linear Search,10000,Tengah,5360,4783
-Interpolation Search,10000,Tengah,480,2
-Linear Search,10000,Akhir,8900,9722
-Interpolation Search,10000,Akhir,560,2
-Linear Search,10000,Tidak Ditemukan,1380,10000
-Interpolation Search,10000,Tidak Ditemukan,140,0
+Interpolation Search,10000,Awal,20,2
+Linear Search,10000,Tengah,36020,4783
+Interpolation Search,10000,Tengah,60,2
+Linear Search,10000,Akhir,63100,9722
+Interpolation Search,10000,Akhir,100,2
+Linear Search,10000,Tidak Ditemukan,65500,10000
+Interpolation Search,10000,Tidak Ditemukan,60,0
